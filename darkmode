@@ -1,0 +1,16 @@
+function getContrastColor(hex: string, darkMode: boolean) {
+  if (!darkMode) return hex;
+
+  // hex → RGB
+  const r = parseInt(hex.substr(1,2),16);
+  const g = parseInt(hex.substr(3,2),16);
+  const b = parseInt(hex.substr(5,2),16);
+
+  // 상대적 밝기 계산 (0~255)
+  const luminance = 0.2126*r + 0.7152*g + 0.0722*b;
+
+  if (luminance < 40) { // 검은색 계열이면 밝게
+    return '#ffffff';
+  }
+  return hex; // 나머지는 그대로
+}
